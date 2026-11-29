@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tự cài bot Zalo trả lời bằng AI, chạy trên Cloudflare nên vẫn trả lời khi máy tính tắt.">
+  <title>Bài 2 · Cài bot · Bot Zalo 24/7</title>
+  <link rel="stylesheet" href="../assets/style.css?v=247-1">
+  <script src="../assets/app.js?v=247-1" defer></script>
+</head>
+<body>
+  <aside class="lesson-sidebar" id="muc-luc">
+    <div class="brand">BOT ZALO 24/7</div>
+    <div class="sub">Bot trả lời cả khi tắt máy</div>
+    <nav class="side-links" aria-label="Các bài học">
+      <a href="../">Lộ trình</a>
+      <a href="../chuan-bi/" class="nav-lesson">1 · Chuẩn bị</a>
+      <a href="../cai-dat/" class="nav-lesson active" aria-current="page">2 · Cài bot</a>
+      <a href="../day-bot/" class="nav-lesson">3 · Dạy bot</a>
+      <a href="../dung-hang-ngay/" class="nav-lesson">4 · Dùng hằng ngày</a>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="menu" type="button" aria-controls="muc-luc" aria-expanded="false">Mục lục</button>
+      <span>Trang học Bot Zalo 24/7</span>
+    </header>
+    <main>
+      <article>
+        <section class="lesson">
+<h1>Bài 2 · Cài bot</h1>
+<p class="lead">Bạn gửi một câu lệnh cho AI. AI tự làm phần kỹ thuật và dừng lại nhờ bạn đúng những việc dưới đây, lần lượt từng việc. Mỗi việc AI nhắc lại bạn cần bấm gì, ở đâu. Bước nào chưa được, bạn kể cho AI điều bạn thấy trên màn hình.</p>
+<section class="step"><span class="action-label">AI LÀM</span><h2>Bước 1. Gửi lệnh cài</h2><ol><li>Mở AI trên máy tính: Claude Code, Codex, Antigravity hoặc Cursor. Mở ở thư mục nào cũng được.</li><li>Gửi câu dưới đây.<pre><code id="lenh-1">Đọc https://sontyphu.github.io/bot-zalo-247/cai-dat.md rồi cài bot Zalo 24/7 cho tôi.</code></pre><button type="button" data-copy="lenh-1">Sao chép gửi AI</button></li><li>AI hỏi bot cài vào thư mục nào, bạn chọn chỗ mặc định. AI hỏi tiếp 4 câu: bot dùng để làm gì, ai nhắn với bot, bot xưng hô thế nào, bạn cần thêm những phần nào (nhớ cuộc trò chuyện, nhóm Zalo, đọc ảnh, tài liệu và tin thoại, lịch nhắc và sao lưu). Chưa chắc thì chọn đọc ảnh và sao lưu.</li></ol></section>
+<section class="step"><span class="action-label">BẠN LÀM</span><h2>Bước 2. Cho phép AI vào Cloudflare</h2><ol><li>Trình duyệt tự mở trang Cloudflare. Kiểm đúng tài khoản của bạn rồi bấm Authorize (hoặc Allow).<figure><a href="../assets/wrangler-authorize.png" target="_blank" rel="noopener"><img src="../assets/wrangler-authorize.png" alt="Kiểm tài khoản rồi bấm Authorize." loading="lazy" width="1022" height="752"></a><figcaption>Kiểm tài khoản rồi bấm Authorize.</figcaption></figure></li><li>Thấy dòng Authorization granted là xong, quay lại AI. Nếu trang báo lỗi kết nối localhost, cứ quay lại AI, AI tự kiểm.<figure><a href="../assets/wrangler-da-cap-quyen.png" target="_blank" rel="noopener"><img src="../assets/wrangler-da-cap-quyen.png" alt="Đã cấp quyền cho AI đưa bot lên Cloudflare." loading="lazy" width="570" height="387"></a><figcaption>Đã cấp quyền cho AI đưa bot lên Cloudflare.</figcaption></figure></li></ol></section>
+<section class="step"><span class="action-label">BẠN LÀM</span><h2>Bước 3. Dán khoá trên Cloudflare</h2><p>Bot cần ba khoá. Bạn tự dán trên trang Cloudflare để AI không bao giờ thấy khoá của bạn.</p>
+<div class="table"><table>
+<thead><tr><th>Tên khoá</th><th>Giá trị</th></tr></thead>
+<tbody>
+<tr><td>WEBHOOK_SECRET</td><td>Khoá AI vừa tạo và chép sẵn vào máy. Dán ngay vào ghi chú riêng trước, vì bước sau còn dùng lại.</td></tr>
+<tr><td>ZALO_BOT_TOKEN</td><td>Bot Token trong ghi chú riêng</td></tr>
+<tr><td>OPENAI_API_KEY</td><td>Khoá OpenAI trong ghi chú riêng</td></tr>
+</tbody></table></div><ol><li>Mở dash.cloudflare.com, vào Workers &amp; Pages, mở Worker có tên AI vừa báo. Worker là chương trình bot của bạn trên Cloudflare.<figure><a href="../assets/bai-3-worker.png" target="_blank" rel="noopener"><img src="../assets/bai-3-worker.png" alt="Mở đúng Worker AI vừa báo." loading="lazy" width="1140" height="361"></a><figcaption>Mở đúng Worker AI vừa báo.</figcaption></figure></li><li>Vào Settings, mục Runtime variables and secrets, chọn Production, bấm Add variable.<figure><a href="../assets/bai-3-5.png" target="_blank" rel="noopener"><img src="../assets/bai-3-5.png" alt="Settings, Runtime variables and secrets, Add variable." loading="lazy" width="860" height="124"></a><figcaption>Settings, Runtime variables and secrets, Add variable.</figcaption></figure></li><li>Chọn loại Secret, nhập tên và dán giá trị. Làm lần lượt cho cả ba khoá.<figure><a href="../assets/bai-3-7-2.png" target="_blank" rel="noopener"><img src="../assets/bai-3-7-2.png" alt="Chọn loại Secret, nhập tên khoá và giá trị." loading="lazy" width="597" height="338"></a><figcaption>Chọn loại Secret, nhập tên khoá và giá trị.</figcaption></figure></li><li>Bấm Add variable and deploy (hoặc Deploy) để lưu, rồi báo AI.</li></ol></section>
+<section class="step"><span class="action-label">BẠN LÀM</span><h2>Bước 4. Dán địa chỉ nhận tin vào Zalo</h2><p>Địa chỉ nhận tin (webhook) là nơi Zalo chuyển tin nhắn tới chương trình bot.</p><ol><li>Trên điện thoại, mở Zalo Bot Creator, chọn đúng bot của bạn, vào Thiết lập chung.</li><li>Ô Webhook URL: dán địa chỉ AI vừa báo, kết thúc bằng /webhook.</li><li>Ô Secret Token: dán khoá WEBHOOK_SECRET trong ghi chú. Không dán Bot Token vào ô này.</li><li>Bấm Lưu thay đổi rồi báo AI. Không bấm Reset Bot Token hay Xoá Webhook.<figure class="screenshot"><a href="../assets/bai-3-12.png" target="_blank" rel="noopener"><img src="../assets/bai-3-12.png" alt="Dán Webhook URL và Secret Token rồi bấm Lưu thay đổi." loading="lazy" width="543" height="915"></a><figcaption>Dán Webhook URL và Secret Token rồi bấm Lưu thay đổi.</figcaption></figure></li></ol></section>
+<section class="step"><span class="action-label">GỬI VÀO ZALO</span><h2>Bước 5. Nhắn thử</h2><p>Khi AI báo đã sẵn sàng, nhắn bot trên Zalo:</p><pre><code id="lenh-2">2 cộng 3 bằng mấy?</code></pre><button type="button" data-copy="lenh-2">Sao chép gửi bot</button><p>Bot trả 5 là bot đã chạy và đã gọi được OpenAI. Bạn tắt máy tính rồi nhắn bot thêm một câu bằng điện thoại: bot vẫn trả lời, vì bot chạy trên Cloudflare.</p><p>Nếu Cloudflare chặn tin từ Zalo, AI tự dựng thêm một cổng nhận tin trên Netlify và có thể nhờ bạn đăng nhập Netlify, rồi đưa bạn địa chỉ mới để thay ô Webhook URL.</p></section>
+<section class="step"><span class="action-label">BẠN LÀM</span><h2>Bước 6. Đăng ký bạn là người quản lý</h2><p>Người quản lý mới dùng được các lệnh quản lý bot.</p><ol><li>Nhắn bot:<pre><code id="lenh-3">/id</code></pre><button type="button" data-copy="lenh-3">Sao chép gửi bot</button>Bot trả về một dãy số, đó là mã của bạn.</li><li>Vào lại Worker trên Cloudflare, thêm một khoá loại Secret tên CATALOG_ADMIN_IDS_JSON. Giá trị là dãy số đó đặt trong ngoặc vuông và ngoặc kép, ví dụ ["1234567890"]. Bấm Deploy rồi báo AI.</li><li>AI bật các phần bạn chọn ở Bước 1, mỗi phần đưa bạn một câu nhắn thử.</li></ol></section>
+
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

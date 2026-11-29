@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tự cài bot Zalo trả lời bằng AI, chạy trên Cloudflare nên vẫn trả lời khi máy tính tắt.">
+  <title>Bài 4 · Dùng hằng ngày · Bot Zalo 24/7</title>
+  <link rel="stylesheet" href="../assets/style.css?v=247-1">
+  <script src="../assets/app.js?v=247-1" defer></script>
+</head>
+<body>
+  <aside class="lesson-sidebar" id="muc-luc">
+    <div class="brand">BOT ZALO 24/7</div>
+    <div class="sub">Bot trả lời cả khi tắt máy</div>
+    <nav class="side-links" aria-label="Các bài học">
+      <a href="../">Lộ trình</a>
+      <a href="../chuan-bi/" class="nav-lesson">1 · Chuẩn bị</a>
+      <a href="../cai-dat/" class="nav-lesson">2 · Cài bot</a>
+      <a href="../day-bot/" class="nav-lesson">3 · Dạy bot</a>
+      <a href="../dung-hang-ngay/" class="nav-lesson active" aria-current="page">4 · Dùng hằng ngày</a>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="menu" type="button" aria-controls="muc-luc" aria-expanded="false">Mục lục</button>
+      <span>Trang học Bot Zalo 24/7</span>
+    </header>
+    <main>
+      <article>
+        <section class="lesson">
+<h1>Bài 4 · Dùng hằng ngày</h1>
+<p class="lead">Các việc bạn làm khi cần. Lệnh gửi vào Zalo thì nhắn trong chat riêng với bot, bằng nick Zalo của người quản lý. Câu gửi AI thì mở AI trong thư mục bot.</p>
+<section class="step" id="chat-rieng"><span class="action-label">GỬI VÀO ZALO</span><h2>Chọn ai được chat với bot</h2><p>Mới cài, ai nhắn bot cũng được trả lời. Muốn chỉ một số người dùng, nhắn lệnh dưới đây, mở link bot trả, bật giới hạn rồi điền mã của từng người. Người đó lấy mã bằng cách nhắn /id cho bot.</p><pre><code id="lenh-6">/quyenrieng</code></pre><button type="button" data-copy="lenh-6">Sao chép gửi bot</button></section>
+<section class="step" id="nhom"><span class="action-label">BẠN LÀM</span><h2>Dùng bot trong nhóm Zalo</h2><ol><li>Trong Zalo Bot Creator, mở bot, vào Thông tin rồi Chia sẻ, lấy Link mời vào nhóm và gửi link vào nhóm.<figure class="screenshot"><a href="../assets/bai-6-link-chia-se.png" target="_blank" rel="noopener"><img src="../assets/bai-6-link-chia-se.png" alt="Link mời vào nhóm nằm ở mục Chia sẻ." loading="lazy" width="664" height="912"></a><figcaption>Link mời vào nhóm nằm ở mục Chia sẻ.</figcaption></figure></li><li>Trong nhóm, mở thẻ mời và xác nhận thêm bot.<figure><a href="../assets/bai-6-xac-nhan-moi.png" target="_blank" rel="noopener"><img src="../assets/bai-6-xac-nhan-moi.png" alt="Xác nhận thêm bot vào nhóm." loading="lazy" width="632" height="591"></a><figcaption>Xác nhận thêm bot vào nhóm.</figcaption></figure></li><li>Người quản lý nhắn trong nhóm: @tên bot bật nhóm. Bot xác nhận là xong. Từ đó, muốn bot trả lời trong nhóm thì nhắn kèm @tên bot.<figure><a href="../assets/b6-10.png" target="_blank" rel="noopener"><img src="../assets/b6-10.png" alt="Bot xác nhận đã bật trong nhóm." loading="lazy" width="1144" height="167"></a><figcaption>Bot xác nhận đã bật trong nhóm.</figcaption></figure></li></ol></section>
+<section class="step" id="them-thong-tin"><span class="action-label">AI LÀM</span><h2>Thêm thông tin cho bot</h2><p>Đính kèm tệp, link hoặc dán chữ vào AI rồi gửi:</p><pre><code id="lenh-7">Nạp thêm thông tin tôi vừa gửi vào bot, giữ thông tin đang có. Hỏi tôi ai được tra nếu còn thiếu, cho tôi duyệt trước khi nạp, nạp xong đưa câu thử.</code></pre><button type="button" data-copy="lenh-7">Sao chép gửi AI</button></section>
+<section class="step" id="anh-link"><span class="action-label">AI LÀM</span><h2>Thêm ảnh hoặc link để bot gửi khách</h2><p>Ví dụ ảnh bảng giá, link đặt hàng. Kéo ảnh vào AI rồi gửi:</p><pre><code id="lenh-8">Nạp các ảnh hoặc link này vào bot để gửi khi khách hỏi. Gợi ý tên, mô tả, từ khoá; mặc định chỉ gửi trong chat riêng. Cho tôi duyệt danh sách trước khi nạp.</code></pre><button type="button" data-copy="lenh-8">Sao chép gửi AI</button><p>Ảnh đã nạp có đường dẫn công khai, ai có đường dẫn cũng xem được. Không nạp ảnh riêng tư.</p></section>
+<section class="step" id="ngung-gui"><span class="action-label">AI LÀM</span><h2>Sửa hoặc ngừng gửi ảnh, link</h2><p>Thay tên trong ngoặc bằng tên mục của bạn:</p><pre><code id="lenh-9">Ngừng gửi ảnh "Bảng giá". Giữ các mục khác và kiểm lại để chắc ảnh này không còn được gửi.</code></pre><button type="button" data-copy="lenh-9">Sao chép gửi AI</button></section>
+<section class="step" id="bat-tat"><span class="action-label">GỬI VÀO ZALO</span><h2>Bật hoặc tắt AI</h2><p>Xem AI đang bật hay tắt:</p><pre><code id="lenh-10">/trangthai</code></pre><button type="button" data-copy="lenh-10">Sao chép gửi bot</button><p>Tắt AI cả chat riêng và nhóm (bật lại bằng /batai):</p><pre><code id="lenh-11">/tatai</code></pre><button type="button" data-copy="lenh-11">Sao chép gửi bot</button><p>Chỉ tắt một nơi: /tatai rieng hoặc /tatai nhom. Câu khách gửi lúc AI tắt sẽ không được trả lời lại khi bật.</p></section>
+<section class="step" id="tep"><span class="action-label">GỬI VÀO ZALO</span><h2>Hỏi bot về tệp hoặc video</h2><p>Nhắn lệnh dưới đây, mở link, chọn tệp (tài liệu, ghi âm đến 20 MB, video đến 15 phút) và nhập câu hỏi. Câu trả lời về Zalo. Ảnh và tin thoại thì gửi thẳng vào chat.</p><pre><code id="lenh-12">/tep</code></pre><button type="button" data-copy="lenh-12">Sao chép gửi bot</button></section>
+<section class="step" id="lich-nhac"><span class="action-label">GỬI VÀO ZALO</span><h2>Đặt lịch nhắc</h2><p>Nhắn câu thường, đọc lại ngày giờ bot xác nhận:</p><pre><code id="lenh-13">Nhắc tôi lúc 8h sáng mai gọi cho khách</code></pre><button type="button" data-copy="lenh-13">Sao chép gửi bot</button><p>Xem lịch đang chờ bằng /lichnhac, huỷ lịch số 2 bằng /huynhac 2.</p></section>
+<section class="step" id="sao-luu"><span class="action-label">GỬI VÀO ZALO</span><h2>Sao lưu dữ liệu bot</h2><p>Nhắn lệnh, mở link, đặt mật khẩu ít nhất 8 ký tự rồi tải bản sao về máy. Cất bản sao và mật khẩu cùng nhau, không gửi cho AI. Khi cần khôi phục, cũng mở trang này.</p><pre><code id="lenh-14">/khoiphuc</code></pre><button type="button" data-copy="lenh-14">Sao chép gửi bot</button></section>
+<section class="step" id="chi-phi"><span class="action-label">BẠN LÀM</span><h2>Xem tiền đã dùng</h2><p>Vào OpenAI Platform, mục Usage, chọn đúng Project của bot. Muốn đổi hạn mức thì vào Limits của Project đó.</p></section>
+<section class="step" id="tiep-tuc"><span class="action-label">AI LÀM</span><h2>Tiếp tục khi đổi AI hoặc đổi máy</h2><p>Mở AI trong thư mục bot rồi gửi:</p><pre><code id="lenh-15">Đọc tien-do.md trong thư mục bot. Báo ngắn phần đã xong, phần đang dở và đúng một việc tôi cần làm tiếp. Giữ nguyên bot, khoá và dữ liệu, không cài lại phần đã chạy.</code></pre><button type="button" data-copy="lenh-15">Sao chép gửi AI</button></section>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

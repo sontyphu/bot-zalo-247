@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tự cài bot Zalo trả lời bằng AI, chạy trên Cloudflare nên vẫn trả lời khi máy tính tắt.">
+  <title>Bài 1 · Chuẩn bị tài khoản · Bot Zalo 24/7</title>
+  <link rel="stylesheet" href="../assets/style.css?v=247-1">
+  <script src="../assets/app.js?v=247-1" defer></script>
+</head>
+<body>
+  <aside class="lesson-sidebar" id="muc-luc">
+    <div class="brand">BOT ZALO 24/7</div>
+    <div class="sub">Bot trả lời cả khi tắt máy</div>
+    <nav class="side-links" aria-label="Các bài học">
+      <a href="../">Lộ trình</a>
+      <a href="../chuan-bi/" class="nav-lesson active" aria-current="page">1 · Chuẩn bị</a>
+      <a href="../cai-dat/" class="nav-lesson">2 · Cài bot</a>
+      <a href="../day-bot/" class="nav-lesson">3 · Dạy bot</a>
+      <a href="../dung-hang-ngay/" class="nav-lesson">4 · Dùng hằng ngày</a>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="menu" type="button" aria-controls="muc-luc" aria-expanded="false">Mục lục</button>
+      <span>Trang học Bot Zalo 24/7</span>
+    </header>
+    <main>
+      <article>
+        <section class="lesson">
+<h1>Bài 1 · Chuẩn bị tài khoản</h1>
+<p class="lead">Bài này bạn tự làm, khoảng 20 phút, chưa cần AI. Bạn tạo ba thứ: bot trên Zalo, tài khoản Cloudflare, khoá OpenAI. Hai khoá bạn có được ở bài này chỉ cất riêng, không gửi cho ai, kể cả AI.</p>
+<div class="table"><table>
+<thead><tr><th>Cần có</th><th>Vì sao</th></tr></thead>
+<tbody>
+<tr><td>Máy tính có một AI chạy được lệnh: Claude Code, Codex, Antigravity hoặc Cursor</td><td>AI này cài bot hộ bạn</td></tr>
+<tr><td>Điện thoại có Zalo</td><td>Tạo bot và nhắn thử bằng Zalo trên điện thoại</td></tr>
+<tr><td>Thẻ thanh toán quốc tế</td><td>OpenAI thu phí theo lượt dùng</td></tr>
+</tbody></table></div>
+<section class="step"><span class="action-label">BẠN LÀM</span><h2>Bước 1. Tạo bot trên Zalo</h2><ol><li>Trên điện thoại, mở Zalo, bấm ô tìm kiếm, chọn Khám phá, nhập Zalo Bot Manager rồi mở đúng tài khoản như ảnh.<figure><a href="../assets/bai-2-2.jpg" target="_blank" rel="noopener"><img src="../assets/bai-2-2.jpg" alt="Tìm Zalo Bot Manager ở mục Khám phá." loading="lazy" width="1080" height="654"></a><figcaption>Tìm Zalo Bot Manager ở mục Khám phá.</figcaption></figure></li><li>Bấm Quan tâm nếu có, rồi bấm Tạo Bot ở cuối cửa sổ chat.<figure class="screenshot"><a href="../assets/bai-2-4.jpg" target="_blank" rel="noopener"><img src="../assets/bai-2-4.jpg" alt="Bấm Tạo Bot ở cuối cửa sổ chat Zalo Bot Manager." loading="lazy" width="876" height="1869"></a><figcaption>Bấm Tạo Bot ở cuối cửa sổ chat Zalo Bot Manager.</figcaption></figure></li><li>Bấm Tạo tài khoản Zalo Bot.<figure class="screenshot"><a href="../assets/bai-2-5.jpg" target="_blank" rel="noopener"><img src="../assets/bai-2-5.jpg" alt="Bấm Tạo tài khoản Zalo Bot." loading="lazy" width="875" height="1870"></a><figcaption>Bấm Tạo tài khoản Zalo Bot.</figcaption></figure></li><li>Đặt tên bắt đầu bằng chữ Bot, dài ít nhất 10 ký tự, ví dụ Bot Cua Hang Ao. Viết vài dòng giới thiệu, đọc điều khoản, bấm Tạo tài khoản Bot.<figure class="screenshot"><a href="../assets/bai-2-6.jpg" target="_blank" rel="noopener"><img src="../assets/bai-2-6.jpg" alt="Điền tên, giới thiệu rồi tạo tài khoản bot." loading="lazy" width="876" height="1867"></a><figcaption>Điền tên, giới thiệu rồi tạo tài khoản bot.</figcaption></figure></li></ol></section>
+<section class="step"><span class="action-label">BẠN LÀM</span><h2>Bước 2. Cất Bot Token</h2><p>Bot Token là khoá để chương trình gửi tin bằng đúng bot của bạn.</p><ol><li>Quay về danh sách tin nhắn Zalo. Bot vừa tạo đã gửi bạn một tin có mã Bot Token.<figure><a href="../assets/bai-2-9.jpg" target="_blank" rel="noopener"><img src="../assets/bai-2-9.jpg" alt="Tin nhắn khởi tạo của bot có mã Bot Token." loading="lazy" width="1080" height="221"></a><figcaption>Tin nhắn khởi tạo của bot có mã Bot Token.</figcaption></figure></li><li>Sao chép mã đó, dán vào một ghi chú riêng. Không chụp ảnh, không gửi cho ai.</li></ol><p>Lúc này nhắn bot chưa có trả lời là bình thường, vì bot chưa được cài.</p></section>
+<section class="step"><span class="action-label">BẠN LÀM</span><h2>Bước 3. Tạo tài khoản Cloudflare</h2><ol><li>Mở <a href="https://dash.cloudflare.com/sign-up">dash.cloudflare.com/sign-up</a> trên máy tính, đăng ký bằng email của bạn rồi xác nhận email.</li><li>Đăng nhập. Chưa cần tạo gì thêm, phần còn lại AI làm.</li></ol></section>
+<section class="step"><span class="action-label">BẠN LÀM</span><h2>Bước 4. Tạo khu riêng cho bot trên OpenAI</h2><p>Khu riêng (OpenAI gọi là Project) giúp bạn xem riêng tiền bot đã dùng và đặt hạn mức riêng cho bot.</p><ol><li>Mở <a href="https://platform.openai.com/">platform.openai.com</a>, đăng nhập, bấm Settings ở cột trái.<figure><a href="../assets/bai-4-2-settings.png" target="_blank" rel="noopener"><img src="../assets/bai-4-2-settings.png" alt="Bấm Settings ở cột trái." loading="lazy" width="262" height="242"></a><figcaption>Bấm Settings ở cột trái.</figcaption></figure></li><li>Bấm Organization settings ở góc phải.<figure><a href="../assets/bai-4-2-organization.png" target="_blank" rel="noopener"><img src="../assets/bai-4-2-organization.png" alt="Bấm Organization settings." loading="lazy" width="334" height="90"></a><figcaption>Bấm Organization settings.</figcaption></figure></li><li>Chọn Projects ở cột trái, bấm Create, đặt tên ví dụ bot-zalo.<figure><a href="../assets/bai-4-2-projects.png" target="_blank" rel="noopener"><img src="../assets/bai-4-2-projects.png" alt="Chọn Projects rồi bấm Create." loading="lazy" width="256" height="311"></a><figcaption>Chọn Projects rồi bấm Create.</figcaption></figure></li></ol></section>
+<section class="step"><span class="action-label">BẠN LÀM</span><h2>Bước 5. Đặt hạn mức chi tiêu</h2><p>Hạn mức chặn bot gọi OpenAI khi tiền dùng trong tháng chạm mức bạn đặt. Không đặt hạn mức thì không có gì chặn.</p><ol><li>Trong Project vừa tạo, mở Limits, bấm Set spend limit.<figure><a href="../assets/bai-4-3-limits.png" target="_blank" rel="noopener"><img src="../assets/bai-4-3-limits.png" alt="Mở Limits, bấm Set spend limit." loading="lazy" width="818" height="290"></a><figcaption>Mở Limits, bấm Set spend limit.</figcaption></figure></li><li>Nhập số tiền tối đa mỗi tháng, ví dụ 5 USD. Bật Enforce a hard limit rồi lưu.<figure><a href="../assets/bai-4-3-enforce.png" target="_blank" rel="noopener"><img src="../assets/bai-4-3-enforce.png" alt="Nhập hạn mức tháng và bật Enforce a hard limit." loading="lazy" width="451" height="431"></a><figcaption>Nhập hạn mức tháng và bật Enforce a hard limit.</figcaption></figure></li><li>Thấy nhãn Limit enforced là hạn mức đã chặn thật. OpenAI chặn chậm vài phút, nên tiền dùng có thể vượt mức một chút.<figure><a href="../assets/bai-4-3-thanh-cong.png" target="_blank" rel="noopener"><img src="../assets/bai-4-3-thanh-cong.png" alt="Nhãn Limit enforced cho biết hạn mức đang chặn." loading="lazy" width="797" height="289"></a><figcaption>Nhãn Limit enforced cho biết hạn mức đang chặn.</figcaption></figure></li></ol></section>
+<section class="step"><span class="action-label">BẠN LÀM</span><h2>Bước 6. Tạo khoá OpenAI</h2><ol><li>Vào API keys, bấm Create new secret key. Chọn đúng Project vừa tạo, đặt tên, chọn ngày hết hạn.<figure><a href="../assets/bai-4-4-api-key.png" target="_blank" rel="noopener"><img src="../assets/bai-4-4-api-key.png" alt="Tạo khoá trong đúng Project của bot." loading="lazy" width="450" height="568"></a><figcaption>Tạo khoá trong đúng Project của bot.</figcaption></figure></li><li>Sao chép khoá, dán vào ghi chú riêng cạnh Bot Token. OpenAI chỉ hiện khoá một lần.</li></ol></section>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

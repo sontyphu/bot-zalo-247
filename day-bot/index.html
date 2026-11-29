@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tự cài bot Zalo trả lời bằng AI, chạy trên Cloudflare nên vẫn trả lời khi máy tính tắt.">
+  <title>Bài 3 · Dạy bot thông tin riêng · Bot Zalo 24/7</title>
+  <link rel="stylesheet" href="../assets/style.css?v=247-1">
+  <script src="../assets/app.js?v=247-1" defer></script>
+</head>
+<body>
+  <aside class="lesson-sidebar" id="muc-luc">
+    <div class="brand">BOT ZALO 24/7</div>
+    <div class="sub">Bot trả lời cả khi tắt máy</div>
+    <nav class="side-links" aria-label="Các bài học">
+      <a href="../">Lộ trình</a>
+      <a href="../chuan-bi/" class="nav-lesson">1 · Chuẩn bị</a>
+      <a href="../cai-dat/" class="nav-lesson">2 · Cài bot</a>
+      <a href="../day-bot/" class="nav-lesson active" aria-current="page">3 · Dạy bot</a>
+      <a href="../dung-hang-ngay/" class="nav-lesson">4 · Dùng hằng ngày</a>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="menu" type="button" aria-controls="muc-luc" aria-expanded="false">Mục lục</button>
+      <span>Trang học Bot Zalo 24/7</span>
+    </header>
+    <main>
+      <article>
+        <section class="lesson">
+<h1>Bài 3 · Dạy bot thông tin riêng</h1>
+<p class="lead">Bot mới cài chỉ biết kiến thức chung. Bài này bạn đưa cho bot thông tin của riêng bạn: sản phẩm, giá, chính sách, câu khách hay hỏi. AI đọc, lọc, trình bạn duyệt rồi mới nạp vào bot.</p>
+<section class="step"><span class="action-label">BẠN LÀM</span><h2>Bước 1. Gom tài liệu</h2><ol><li>Gom tài liệu vào một thư mục trên máy: tệp Word, PDF, Excel, ảnh chụp tài liệu, hoặc danh sách link trang web công khai.</li><li>Tách riêng thông tin chỉ người quản lý được xem, ví dụ giá nhập, lương, số điện thoại khách. Khách nhắn bot không được đọc phần này.</li></ol><p>Bot giữ được khoảng 100 mục thông tin. Tài liệu quá nhiều thì AI báo để bạn chọn phần cần nhất.</p></section>
+<section class="step"><span class="action-label">AI LÀM</span><h2>Bước 2. Gửi tài liệu cho AI</h2><ol><li>Mở AI trong thư mục bot. Kéo tài liệu vào khung chat, hoặc dán đường dẫn thư mục tài liệu.</li><li>Gửi kèm câu dưới đây.<pre><code id="lenh-4">Đọc tien-do.md trong thư mục bot. Dạy bot thông tin trong tài liệu tôi vừa gửi theo Bước 9 của cai-dat.md: báo phần đọc được, hỏi tôi ai được tra từng phần, trình bản sẽ nạp để tôi duyệt, nạp xong đưa 3 câu thử.</code></pre><button type="button" data-copy="lenh-4">Sao chép gửi AI</button></li></ol></section>
+<section class="step"><span class="action-label">BẠN LÀM</span><h2>Bước 3. Duyệt bản AI trình</h2><ol><li>AI báo phần đọc được và phần chưa đọc được. Phần chưa đọc được thì gửi lại tệp khác hoặc dán chữ.</li><li>AI hỏi ai được tra từng phần: chỉ bạn, hay mọi người nhắn bot. Trả lời theo số AI đưa.</li><li>Đọc bản AI trình. Kiểm tên, số liệu, ngày áp dụng. Chỗ nào sai thì nói AI sửa. Đúng hết thì trả lời: Đồng ý nạp.</li></ol></section>
+<section class="step"><span class="action-label">GỬI VÀO ZALO</span><h2>Bước 4. Nhắn thử 3 câu</h2><p>Nạp xong, AI đưa 3 câu thử, mỗi câu kèm ý trả lời cần có:</p>
+<div class="table"><table>
+<thead><tr><th>Câu thử</th><th>Bot trả lời đúng khi</th></tr></thead>
+<tbody>
+<tr><td>Một câu về nội dung chính</td><td>Đủ các ý AI ghi dưới câu</td></tr>
+<tr><td>Một câu về chi tiết, như giá, giờ, điều kiện</td><td>Đúng con số và điều kiện trong tài liệu</td></tr>
+<tr><td>Một câu hỏi điều không có trong tài liệu</td><td>Bot nói chưa có thông tin, không bịa</td></tr>
+</tbody></table></div>
+<p>Gửi lại cho AI nguyên văn câu bot trả. Câu nào sai, AI sửa bản đã nạp rồi đưa câu thử mới.</p></section>
+<section class="step"><span class="action-label">GỬI VÀO ZALO</span><h2>Bước 5. Đổi cách bot nói chuyện, nếu muốn</h2><p>Nhắn bot lệnh dưới đây, mở link bot trả (dùng được 15 phút). Sửa cách xưng hô và giọng trả lời, bấm xem bản nháp rồi áp dụng.</p><pre><code id="lenh-5">/quanly phongcach</code></pre><button type="button" data-copy="lenh-5">Sao chép gửi bot</button></section>
+
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>
