@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tự cài bot Zalo trả lời bằng AI: chạy trên máy, hoặc đưa lên Cloudflare để trả lời cả khi máy tắt.">
+  <title>Bài 3 · Cài Cloudflare cho bot chạy 24/7 · Bot Zalo 24/7</title>
+  <link rel="stylesheet" href="../assets/style.css?v=247-4">
+  <script src="../assets/app.js?v=247-4" defer></script>
+</head>
+<body>
+  <aside class="lesson-sidebar" id="muc-luc">
+    <div class="brand">BOT ZALO 24/7</div>
+    <div class="sub">Bot Zalo trả lời bằng AI</div>
+    <nav class="side-links" aria-label="Các bài học">
+      <a href="../">Lộ trình</a>
+      <a href="../chuan-bi/" class="nav-lesson">1 · Chuẩn bị</a>
+      <a href="../cai-dat/" class="nav-lesson">2 · Cài bot Zalo</a>
+      <a href="../len-mang/" class="nav-lesson active" aria-current="page">3 · Cài Cloudflare</a>
+      <a href="../day-bot/" class="nav-lesson">4 · Dạy bot</a>
+      <a href="../dung-hang-ngay/" class="nav-lesson">5 · Dùng hằng ngày</a>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="menu" type="button" aria-controls="muc-luc" aria-expanded="false">Mục lục</button>
+      <span>Trang học Bot Zalo 24/7</span>
+    </header>
+    <main>
+      <article>
+        <section class="lesson">
+<h1>Bài 3 · Cài Cloudflare cho bot chạy 24/7</h1>
+<p class="lead">Bài này dành cho ai muốn bot trả lời cả khi tắt máy. Trợ lý AI chuyển bot của bạn lên Cloudflare, một máy chủ trên mạng. Bot Zalo, tên bot và Bot Token giữ nguyên. Không cần bot chạy 24/7 thì bỏ qua bài này.</p>
+<figure><a href="../assets/duong-tin.svg" target="_blank" rel="noopener"><img src="../assets/duong-tin.svg" alt="Khách nhắn bot trên Zalo. Zalo chuyển tin tới bot trên Cloudflare. Bot hỏi AI rồi trả lời." loading="lazy" width="820" height="465" style="width:820px"></a><figcaption>Khách nhắn bot trên Zalo. Zalo chuyển tin tới bot trên Cloudflare. Bot hỏi AI rồi trả lời.</figcaption></figure>
+<div class="table"><table><thead><tr><th>Khi lên Cloudflare</th><th>Thay đổi</th></tr></thead><tbody><tr><td>Được</td><td>Bot trả lời cả khi máy tắt</td></tr><tr><td>AI trả lời</td><td>Không còn dùng trợ lý AI trên máy. Bot dùng AI miễn phí của Cloudflare, hoặc OpenAI nếu bạn muốn trả lời hay hơn</td></tr><tr><td>Thông tin</td><td>Bot không đọc thẳng thư mục trên máy nữa, chỉ biết phần thông tin được đưa lên cùng, tối đa khoảng 30.000 ký tự</td></tr><tr><td>Ai được trả lời</td><td>Mọi người nhắn tới bot, không chỉ riêng bạn</td></tr><tr><td>Lịch sử chat</td><td>Bot trên mạng bắt đầu nhớ lại từ đầu</td></tr></tbody></table></div>
+<section class="step"><span class="action-label">BẠN LÀM</span><h2>Bước 1. Tạo tài khoản Cloudflare</h2><ol><li>Mở <a href="https://dash.cloudflare.com/sign-up">dash.cloudflare.com/sign-up</a> trên máy tính. Đăng ký bằng email, hoặc bấm đăng nhập bằng Google cho nhanh. Không cần nhập thẻ.</li><li>Mở email Cloudflare gửi, bấm link xác nhận.</li></ol></section>
+<section class="step"><span class="action-label">AI LÀM</span><h2>Bước 2. Gửi lệnh chuyển bot lên mạng</h2><p>Mở trợ lý AI trong thư mục bot đang chạy, gửi:</p><pre><code id="lenh-3">Đọc https://sontyphu.github.io/bot-zalo-247/LEN-MANG.md, lưu tệp đó vào thư mục này rồi đưa bot Zalo lên Cloudflare giúp mình theo đúng hướng dẫn trong tệp.</code></pre><button type="button" data-copy="lenh-3">Sao chép gửi AI</button><p>Trợ lý nói rõ những thay đổi ở bảng trên và hỏi bạn chọn AI miễn phí của Cloudflare hay OpenAI. Chưa chắc thì chọn AI miễn phí.</p></section>
+<section class="step"><span class="action-label">BẠN LÀM</span><h2>Bước 3. Cho phép trợ lý vào Cloudflare</h2><ol><li>Trình duyệt tự mở trang Cloudflare. Kiểm đúng tài khoản rồi bấm Authorize.<figure><a href="../assets/wrangler-authorize.png" target="_blank" rel="noopener"><img src="../assets/wrangler-authorize.png" alt="Kiểm tài khoản rồi bấm Authorize." loading="lazy" width="1022" height="752" style="width:1022px"></a><figcaption>Kiểm tài khoản rồi bấm Authorize.</figcaption></figure></li><li>Thấy dòng Authorization granted là xong, quay lại trợ lý. Trợ lý tự đưa bot lên, tự chuyển Zalo sang bot mới, tự tắt bot trên máy.<figure><a href="../assets/wrangler-da-cap-quyen.png" target="_blank" rel="noopener"><img src="../assets/wrangler-da-cap-quyen.png" alt="Đã cấp quyền cho trợ lý đưa bot lên Cloudflare." loading="lazy" width="570" height="387" style="width:570px"></a><figcaption>Đã cấp quyền cho trợ lý đưa bot lên Cloudflare.</figcaption></figure></li></ol></section>
+<section class="step"><span class="action-label">GỬI VÀO ZALO</span><h2>Bước 4. Nhắn thử</h2><p>Trợ lý báo xong thì nhắn bot một câu trên Zalo. Bot trả lời là đạt. Bạn tắt máy tính rồi nhắn thêm một câu bằng điện thoại: bot vẫn trả lời.</p></section>
+<section class="step" id="openai"><span class="action-label">BẠN LÀM</span><h2>Nếu chọn OpenAI: tạo khoá có hạn mức</h2><p>Làm trước khi trợ lý tới bước khoá OpenAI. Hạn mức chặn bot gọi OpenAI khi tiền dùng trong tháng chạm mức bạn đặt.</p><ol><li>Mở <a href="https://platform.openai.com/">platform.openai.com</a>, bấm Settings, rồi Organization settings, chọn Projects, bấm Create, đặt tên ví dụ bot-zalo.<figure><a href="../assets/bai-4-2-projects.png" target="_blank" rel="noopener"><img src="../assets/bai-4-2-projects.png" alt="Chọn Projects rồi bấm Create." loading="lazy" width="256" height="311" style="width:256px"></a><figcaption>Chọn Projects rồi bấm Create.</figcaption></figure></li><li>Trong Project vừa tạo, mở Limits, bấm Set spend limit. Nhập số tiền tối đa mỗi tháng, bật Enforce a hard limit rồi lưu. Thấy nhãn Limit enforced là hạn mức đã chặn thật.<figure><a href="../assets/bai-4-3-enforce.png" target="_blank" rel="noopener"><img src="../assets/bai-4-3-enforce.png" alt="Nhập hạn mức tháng và bật Enforce a hard limit." loading="lazy" width="451" height="431" style="width:451px"></a><figcaption>Nhập hạn mức tháng và bật Enforce a hard limit.</figcaption></figure></li><li>Vào API keys, bấm Create new secret key, chọn đúng Project vừa tạo. Sao chép khoá.<figure><a href="../assets/bai-4-4-api-key.png" target="_blank" rel="noopener"><img src="../assets/bai-4-4-api-key.png" alt="Tạo khoá trong đúng Project của bot." loading="lazy" width="450" height="568" style="width:450px"></a><figcaption>Tạo khoá trong đúng Project của bot.</figcaption></figure></li><li>Mở dash.cloudflare.com, vào Workers &amp; Pages, mở bot trợ lý vừa tạo. Vào Settings, mục Runtime variables and secrets, chọn Production, bấm Add variable.<figure><a href="../assets/bai-3-5.png" target="_blank" rel="noopener"><img src="../assets/bai-3-5.png" alt="Settings, Runtime variables and secrets, Add variable." loading="lazy" width="860" height="124" style="width:860px"></a><figcaption>Settings, Runtime variables and secrets, Add variable.</figcaption></figure></li><li>Chọn loại Secret, tên OPENAI_API_KEY, dán khoá, bấm Add variable and deploy rồi báo trợ lý. Bạn tự dán ở đây để trợ lý không bao giờ thấy khoá.<figure><a href="../assets/bai-3-7-2.png" target="_blank" rel="noopener"><img src="../assets/bai-3-7-2.png" alt="Chọn loại Secret, nhập tên khoá và giá trị." loading="lazy" width="597" height="338" style="width:597px"></a><figcaption>Chọn loại Secret, nhập tên khoá và giá trị.</figcaption></figure></li></ol></section>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

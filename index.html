@@ -3,21 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Tự cài bot Zalo trả lời bằng AI, chạy trên Cloudflare nên vẫn trả lời khi máy tính tắt.">
+  <meta name="description" content="Tự cài bot Zalo trả lời bằng AI: chạy trên máy, hoặc đưa lên Cloudflare để trả lời cả khi máy tắt.">
   <title>Bot Zalo 24/7</title>
-  <link rel="stylesheet" href="assets/style.css?v=247-3">
-  <script src="assets/app.js?v=247-3" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=247-4">
+  <script src="assets/app.js?v=247-4" defer></script>
 </head>
 <body>
   <aside class="lesson-sidebar" id="muc-luc">
     <div class="brand">BOT ZALO 24/7</div>
-    <div class="sub">Bot trả lời cả khi tắt máy</div>
+    <div class="sub">Bot Zalo trả lời bằng AI</div>
     <nav class="side-links" aria-label="Các bài học">
       <a href="./" class="active" aria-current="page">Lộ trình</a>
       <a href="chuan-bi/" class="nav-lesson">1 · Chuẩn bị</a>
-      <a href="cai-dat/" class="nav-lesson">2 · Cài bot</a>
-      <a href="day-bot/" class="nav-lesson">3 · Dạy bot</a>
-      <a href="dung-hang-ngay/" class="nav-lesson">4 · Dùng hằng ngày</a>
+      <a href="cai-dat/" class="nav-lesson">2 · Cài bot Zalo</a>
+      <a href="len-mang/" class="nav-lesson">3 · Cài Cloudflare</a>
+      <a href="day-bot/" class="nav-lesson">4 · Dạy bot</a>
+      <a href="dung-hang-ngay/" class="nav-lesson">5 · Dùng hằng ngày</a>
     </nav>
   </aside>
   <div class="main">
@@ -28,20 +29,12 @@
     <main>
       <article>
         <section class="lesson">
-<h1>Tự cài bot Zalo trả lời bằng AI, chạy cả khi tắt máy</h1>
-<p class="lead">Bot chạy trên Cloudflare, một máy chủ trên mạng, nên vẫn trả lời khách khi máy tính của bạn đã tắt. Bạn làm vài việc trên tài khoản của mình. Phần kỹ thuật do AI trên máy bạn làm.</p>
-<figure><a href="assets/duong-tin.svg" target="_blank" rel="noopener"><img src="assets/duong-tin.svg" alt="Khách nhắn bot trên Zalo. Zalo chuyển tin tới chương trình bot trên Cloudflare. Bot hỏi OpenAI rồi trả lời khách." loading="lazy" width="820" height="465" style="width:820px"></a><figcaption>Khách nhắn bot trên Zalo. Zalo chuyển tin tới chương trình bot trên Cloudflare. Bot hỏi OpenAI rồi trả lời khách.</figcaption></figure>
+<h1>Tự cài bot Zalo trả lời bằng AI</h1>
+<p class="lead">Bot nhắn tin trên Zalo, trả lời bằng AI và đọc được thông tin của riêng bạn. Bạn làm vài việc trên điện thoại và máy tính; phần kỹ thuật do AI trên máy bạn làm.</p>
 <h2>Lộ trình</h2>
-<div class="table"><table>
-<thead><tr><th>Bài</th><th>Bạn tự làm</th><th>Bạn gửi AI</th><th>Xong khi</th></tr></thead>
-<tbody>
-<tr><td><a href="chuan-bi/">1. Chuẩn bị</a></td><td>Tạo bot Zalo, tài khoản Cloudflare, khoá OpenAI có hạn mức chi tiêu</td><td>Không cần</td><td>Bot Token và khoá OpenAI đã cất riêng</td></tr>
-<tr><td><a href="cai-dat/">2. Cài bot</a></td><td>Trả lời vài câu, bấm cho phép Cloudflare, dán khoá, dán một địa chỉ vào Zalo, nhắn thử</td><td>Một câu lệnh cài</td><td>Bot trả lời trên Zalo khi máy tính đã tắt</td></tr>
-<tr><td><a href="day-bot/">3. Dạy bot</a></td><td>Gom tài liệu, duyệt bản AI trình, nhắn thử 3 câu</td><td>Câu lệnh kèm tài liệu</td><td>Bot trả lời đúng cả 3 câu</td></tr>
-<tr><td><a href="dung-hang-ngay/">4. Dùng hằng ngày</a></td><td>Gửi lệnh vào Zalo khi cần</td><td>Một câu ngắn khi muốn thêm hoặc sửa</td><td>Dùng khi cần</td></tr>
-</tbody></table></div>
-<h2>Chi phí</h2>
-<p>Zalo Bot và Cloudflare có gói miễn phí, kèm giới hạn sử dụng. OpenAI tính tiền theo lượt dùng, tách riêng với gói ChatGPT bạn đang trả. Ở Bài 1 bạn đặt hạn mức tháng để không bao giờ bị trừ quá số tiền đã chọn.</p>
+<div class="table"><table><thead><tr><th>Bài</th><th>Bạn tự làm</th><th>Bạn gửi AI</th><th>Xong khi</th></tr></thead><tbody><tr><td><a href="chuan-bi/">1. Chuẩn bị</a></td><td>Tạo bot trên Zalo, cất Bot Token</td><td>Không cần</td><td>Có Bot Token</td></tr><tr><td><a href="cai-dat/">2. Cài đặt bot Zalo</a></td><td>Trả lời 3 câu, dán Bot Token, nhắn thử</td><td>Một câu lệnh cài</td><td>Bot trả lời khi máy tính đang bật</td></tr><tr><td><a href="len-mang/">3. Cài Cloudflare</a> (tuỳ chọn)</td><td>Tạo tài khoản Cloudflare, bấm cho phép, nhắn thử</td><td>Một câu lệnh chuyển bot lên mạng</td><td>Bot trả lời khi máy tính đã tắt</td></tr><tr><td><a href="day-bot/">4. Dạy bot</a></td><td>Gom tài liệu, duyệt bản AI trình, nhắn thử 3 câu</td><td>Câu lệnh kèm tài liệu</td><td>Bot trả lời đúng cả 3 câu</td></tr><tr><td><a href="dung-hang-ngay/">5. Dùng hằng ngày</a></td><td>Mời bot vào nhóm, nhắn lệnh khi cần</td><td>Một câu ngắn khi muốn sửa</td><td>Dùng khi cần</td></tr></tbody></table></div>
+<h2>Bot chạy trên máy hay trên mạng</h2>
+<div class="table"><table><thead><tr><th></th><th>Sau Bài 2: chạy trên máy</th><th>Sau Bài 3: chạy trên Cloudflare</th></tr></thead><tbody><tr><td>Lúc nào trả lời</td><td>Khi máy tính bật và có mạng</td><td>Luôn luôn, kể cả khi máy tắt</td></tr><tr><td>AI trả lời</td><td>Trợ lý AI trên máy bạn (Claude Code, Codex, Antigravity)</td><td>AI qua mạng: AI miễn phí của Cloudflare, hoặc OpenAI</td></tr><tr><td>Tiền</td><td>Không thêm, dùng vào hạn mức gói AI bạn đang trả</td><td>Cloudflare miễn phí có giới hạn; OpenAI tính theo lượt</td></tr><tr><td>Ai được trả lời</td><td>Chỉ bạn</td><td>Mọi người nhắn tới bot</td></tr></tbody></table></div>
 <p><a class="button" href="chuan-bi/">Bắt đầu Bài 1</a></p>
         </section>
       </article>

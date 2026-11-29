@@ -23,8 +23,8 @@ for (const link of navLinks) {
 
 // Link cũ dạng "#bai-3" của bản một trang: chuyển sang trang mới tương ứng.
 const MOC_CU = {
-  'bai-0': 'cai-dat', 'bai-1': 'cai-dat', 'bai-2': 'chuan-bi', 'bai-3': 'cai-dat', 'bai-4': 'cai-dat',
-  'bai-5': 'cai-dat', 'bai-6': 'cai-dat', 'bai-7': 'day-bot', 'bai-8': 'cai-dat', 'bai-9': 'dung-hang-ngay',
+  'bai-0': 'cai-dat', 'bai-1': 'cai-dat', 'bai-2': 'chuan-bi', 'bai-3': 'len-mang', 'bai-4': 'len-mang',
+  'bai-5': 'dung-hang-ngay', 'bai-6': 'dung-hang-ngay', 'bai-7': 'day-bot', 'bai-8': 'dung-hang-ngay', 'bai-9': 'dung-hang-ngay',
   'bai-10': 'dung-hang-ngay', 'dung-hang-ngay': 'dung-hang-ngay', 'tiep-tuc': 'dung-hang-ngay', 'lo-trinh': '',
 };
 const neo = location.hash.slice(1);

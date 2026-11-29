@@ -2,20 +2,19 @@
 
 Web: https://sontyphu.github.io/bot-zalo-247/
 
-Bot Zalo trả lời bằng OpenAI, chạy trên Cloudflare nên trả lời cả khi máy tính tắt. Người học cài bằng một câu lệnh gửi cho AI trên máy.
+Bot Zalo trả lời bằng AI. Bài 2 cài bot chạy trên máy, trả lời bằng trợ lý AI trên máy. Bài 3 (tuỳ chọn) chuyển chính bot đó lên Cloudflare để trả lời cả khi máy tắt, trả lời bằng API.
 
 ## Tệp chính
 
 | Tệp | Dùng làm gì |
 | --- | --- |
-| `index.html` | Lộ trình: một bảng bốn bài |
-| `chuan-bi/` | Bài 1: tạo bot Zalo, tài khoản Cloudflare, khoá OpenAI có hạn mức |
-| `cai-dat/` | Bài 2: một câu lệnh cài, các việc người học tự làm |
-| `day-bot/` | Bài 3: nạp thông tin riêng, nhắn thử 3 câu |
-| `dung-hang-ngay/` | Bài 4: lệnh dùng hằng ngày |
-| `cai-dat.md` | Lệnh cài cho AI, chín bước |
-| `KHOI-TAO-BOT.md` | Luật kỹ thuật của bộ mã, AI đọc khi cài (mã kiểm ghi trong `cai-dat.md`) |
-| `downloads/bo-ma-nen-0.1.0-draft.55.zip` | Bộ mã bot (mã kiểm ghi trong `cai-dat.md`) |
-| `downloads/cong-nhan-tin-netlify-0.1.0.zip` | Cổng nhận tin dự phòng khi Cloudflare chặn tin từ Zalo |
+| `index.html` | Lộ trình: bảng 5 bài, bảng so bot trên máy và trên Cloudflare |
+| `chuan-bi/` | Bài 1: tạo bot Zalo, lấy Bot Token |
+| `cai-dat/` | Bài 2: một câu lệnh cài bot chạy trên máy |
+| `len-mang/` | Bài 3: chuyển bot lên Cloudflare, OpenAI tuỳ chọn |
+| `day-bot/` | Bài 4: dạy bot thông tin riêng, nhắn thử 3 câu |
+| `dung-hang-ngay/` | Bài 5: câu nói với trợ lý, dùng trong nhóm |
+| `BOT-ZALO.md` | Tệp cho AI dựng bot trên máy (cùng bản khoá KLUX, Agent Mastery) |
+| `LEN-MANG.md` | Tệp cho AI chuyển bot lên Cloudflare |
 
-Năm trang dùng chung mục lục; sửa mục lục phải sửa đủ năm trang. Sửa `KHOI-TAO-BOT.md` hoặc tệp zip thì cập nhật mã SHA256 trong `cai-dat.md`. Giữ `.nojekyll`.
+Sáu trang dùng chung mục lục; sửa mục lục phải sửa đủ sáu trang. Giữ `.nojekyll`.
