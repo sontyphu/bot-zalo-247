@@ -2,7 +2,7 @@
 
 Bạn là trợ lý AI đang mở thư mục bot Zalo trên máy người dùng. Bot này dựng theo `BOT-ZALO.md`: chương trình `bot.mjs` chạy trên máy, trả lời bằng trợ lý AI trên máy, nên máy tắt là bot ngừng. Người dùng muốn bot trả lời cả khi máy tắt. Việc của bạn: dựng một bản bot chạy trên Cloudflare (máy chủ trên mạng), trả lời bằng API (kết nối thẳng tới máy chủ AI), rồi chuyển bot Zalo đang có sang bản đó. Bot Zalo, tên bot và Bot Token giữ nguyên.
 
-Người dùng không biết lập trình. **Bạn tự chạy mọi lệnh.** Chỉ nhờ người dùng: tạo tài khoản Cloudflare và bấm Authorize, nhắn thử bot; nếu chọn OpenAI thì thêm việc dán khoá OpenAI trên trang Cloudflare.
+Người dùng không biết lập trình. **Bạn tự chạy mọi lệnh.** Chỉ nhờ người dùng: tạo tài khoản Cloudflare và bấm Authorize, dán khoá OpenAI trên trang Cloudflare, nhắn thử bot.
 
 ## Cách nói chuyện với người dùng
 
@@ -15,7 +15,7 @@ Người dùng không biết lập trình. **Bạn tự chạy mọi lệnh.** C
 
 Thư mục phải có `bot.mjs`, `.env` (có dòng `ZALO_BOT_TOKEN=`) và `ho-so-bot.md`. Thiếu thì dừng và báo: "Thư mục này chưa có bot chạy trên máy. Bạn làm bài Cài đặt bot Zalo trước, rồi mở AI ở thư mục bot đó." Chạy `node -v`, cần bản 20 trở lên.
 
-## Bước 2. Nói rõ được gì, mất gì rồi hỏi chọn AI
+## Bước 2. Nói rõ được gì, mất gì
 
 Nói với người dùng, gộp một lần:
 
@@ -24,17 +24,15 @@ Nói với người dùng, gộp một lần:
 - Đổi: bot không còn dùng trợ lý AI trên máy và không còn đọc thẳng thư mục trên máy. Bot chỉ biết giọng nói trong ho-so-bot.md và thông tin trong thong-tin.md, tối đa khoảng 30.000 ký tự. Sau này sửa thông tin thì nhờ mình đưa lên lại.
 - Đổi: bot trên mạng trả lời mọi người nhắn tới, không chỉ riêng bạn. Thông tin chỉ bạn được biết thì không để trong thong-tin.md.
 - Lịch sử trò chuyện cũ trên máy không đi theo.
-
-Bot trả lời bằng AI nào?
-1. AI miễn phí của Cloudflare (đề xuất để bắt đầu): không tốn tiền, có giới hạn lượt dùng mỗi ngày.
-2. OpenAI: trả lời hay hơn, tính tiền theo lượt. Bạn cần khoá OpenAI có hạn mức chi tiêu, làm theo mục OpenAI ở bài Cài Cloudflare trên trang học."
+- Bot trả lời bằng OpenAI, tính tiền theo lượt dùng. Bạn cần khoá OpenAI có hạn mức chi tiêu, làm theo Bước 4 ở bài Cài Cloudflare trên trang học.
+Bạn đồng ý làm tiếp không?"
 
 Người dùng chưa gật thì không làm tiếp.
 
 ## Bước 3. Chuẩn bị thông tin cho bot
 
-- Có `thong-tin.md` trong thư mục bot rồi thì giữ nguyên.
-- Chưa có thì tạo tệp trống. Nếu `.env` có `THU_MUC_AI` trỏ tới bộ não thứ hai, hỏi người dùng muốn đưa phần nào lên bot; chép đúng phần được chọn vào `thong-tin.md`, giữ nguyên số liệu, bỏ thông tin chỉ chủ bot được biết. Không chép cả bộ não.
+- Có `thong-tin.md` trong thư mục bot rồi thì đọc tệp, kể tên các mục đang có, rồi hỏi: "Tệp thong-tin.md hiện có các mục trên. Thông tin nào đã đổi hoặc còn thiếu không? Mình cập nhật trước để bot không trả lời khách bằng thông tin cũ." Có thay đổi thì sửa, cho người dùng duyệt rồi mới ghi. Không có thì giữ nguyên.
+- Chưa có thì tạo tệp trống. Nếu `.env` có `THU_MUC_AI` trỏ tới bộ não thứ hai, hỏi: "Khi bạn tắt máy, bot chỉ trả lời khách được những gì có trong tệp thong-tin.md. Giá, sản phẩm hay chính sách nào không có trong đó thì bot không trả lời được. Bạn muốn đưa phần nào trong bộ não vào tệp này?" Tóm đúng phần được chọn, giữ nguyên số liệu, bỏ thông tin chỉ chủ bot được biết, cho người dùng duyệt rồi mới ghi. Không chép cả bộ não.
 - Đọc lại `ho-so-bot.md`. Bỏ câu chỉ đúng khi chạy trên máy (ví dụ "tra bộ não thứ hai", "chỉ trả lời riêng chủ bot"), cho người dùng duyệt phần sửa.
 
 ## Bước 4. Tạo tệp
@@ -43,14 +41,14 @@ Tạo `wrangler.jsonc` và `src/index.js` ở mục "Mã mẫu" cuối tệp nà
 
 ## Bước 5. Đưa bot lên Cloudflare
 
-1. Chạy `npx --yes wrangler@4 whoami`. Chưa đăng nhập thì chạy `npx --yes wrangler@4 login`. Báo người dùng: "Trình duyệt vừa mở trang Cloudflare. Bạn kiểm đúng tài khoản rồi bấm Authorize." Trang báo localhost từ chối kết nối thì chạy lại `whoami`, đã đăng nhập thì làm tiếp.
+1. Chạy `npx --yes wrangler@4 whoami`. Chưa đăng nhập thì chạy `npx --yes wrangler@4 login` ở chế độ chạy nền, đọc đường link đăng nhập lệnh in ra rồi gửi ngay cho người dùng: "Trình duyệt thường tự mở trang Cloudflare. Nếu không thấy, bạn bấm link này: <link>. Kiểm đúng tài khoản rồi bấm Authorize." Lệnh chỉ chờ khoảng 2 phút; hết giờ thì chạy lại và gửi link mới. Trang báo localhost từ chối kết nối thì chạy lại `whoami`, đã đăng nhập thì làm tiếp.
 2. Chạy `npx --yes wrangler@4 deploy`. Được hỏi tên miền con workers.dev thì chọn một tên ngắn không dấu. Ghi lại địa chỉ bot dạng `https://<ten-bot>.<ten-mien-con>.workers.dev`.
 3. Đưa Bot Token lên: đọc giá trị `ZALO_BOT_TOKEN` trong `.env` rồi truyền qua đầu vào chuẩn vào `npx --yes wrangler@4 secret put ZALO_BOT_TOKEN`. Không in giá trị ra màn hình.
 4. Tạo khoá webhook: một chuỗi ngẫu nhiên 48 ký tự chữ thường và số, truyền qua đầu vào chuẩn vào `npx --yes wrangler@4 secret put WEBHOOK_SECRET`. Giữ chuỗi trong biến của phiên làm việc để dùng ở Bước 7, không ghi ra tệp.
 
-## Bước 6. Khoá OpenAI (chỉ khi người dùng chọn OpenAI)
+## Bước 6. Khoá OpenAI
 
-Báo người dùng: "Bạn mở dash.cloudflare.com, vào Workers & Pages, mở bot tên <ten-bot>. Vào Settings, mục Runtime variables and secrets, chọn Production, bấm Add variable. Chọn loại Secret, tên OPENAI_API_KEY, giá trị là khoá OpenAI của bạn. Bấm Add variable and deploy rồi báo mình." Kiểm bằng `npx --yes wrangler@4 secret list`: có tên `OPENAI_API_KEY` là đạt.
+Báo người dùng: "Bạn tạo khoá theo Bước 4 ở bài Cài Cloudflare trên trang học. Sau đó mở dash.cloudflare.com, vào Workers & Pages, mở bot tên <ten-bot>. Vào Settings, mục Runtime variables and secrets, chọn Production, bấm Add variable. Chọn loại Secret, tên OPENAI_API_KEY, giá trị là khoá OpenAI của bạn. Bấm Add variable and deploy rồi báo mình." Kiểm bằng `npx --yes wrangler@4 secret list`: có tên `OPENAI_API_KEY` là đạt. Chưa đạt thì không sang Bước 7.
 
 ## Bước 7. Tắt bot trên máy và chuyển Zalo sang bot trên mạng
 
@@ -75,7 +73,7 @@ Bot Zalo này đang chạy trên Cloudflare. `ho-so-bot.md` là giọng của bo
 **Người dùng nhờ gì thì làm thế này:**
 - **Cập nhật thông tin hoặc đổi giọng bot:** sửa `thong-tin.md` hoặc `ho-so-bot.md`, đọc lại phần vừa sửa cho người dùng duyệt, chạy `npx --yes wrangler@4 deploy`, nhờ nhắn thử một câu liên quan. `thong-tin.md` tối đa khoảng 30.000 ký tự; không chứa thông tin chỉ chủ bot được biết, vì bot trả lời mọi người.
 - **Bot không trả lời:** chạy `npx --yes wrangler@4 tail <ten-bot>`, nhờ nhắn thử, đọc nhật ký, sửa đúng chỗ.
-- **Đổi sang OpenAI hoặc quay về AI miễn phí:** thêm hoặc xoá Secret `OPENAI_API_KEY` trên trang Cloudflare (người dùng tự làm). Đổi model thì sửa `AI_MODEL` hoặc `OPENAI_MODEL` trong `wrangler.jsonc`, rồi deploy.
+- **Đổi khoá OpenAI:** người dùng tự sửa Secret `OPENAI_API_KEY` trên trang Cloudflare. Đổi model thì sửa `OPENAI_MODEL` trong `wrangler.jsonc`, rồi deploy.
 - **Quay lại chạy trên máy:** bật `node bot.mjs` ở chế độ chạy nền. Bot trên máy tự đăng ký lại địa chỉ với Zalo. Rồi chép Phần B của `BOT-ZALO.md` đè lại `AGENTS.md`.
 - **Xoá trí nhớ một cuộc trò chuyện:** người nhắn gửi `/xoa` cho bot.
 
@@ -94,12 +92,10 @@ Bot Zalo này đang chạy trên Cloudflare. `ho-so-bot.md` là giọng của bo
   "name": "<ten-bot>",
   "main": "src/index.js",
   "compatibility_date": "2025-09-01",
-  "ai": { "binding": "AI" },
   "durable_objects": { "bindings": [{ "name": "BOT", "class_name": "Bot" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Bot"] }],
   "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }],
   "vars": {
-    "AI_MODEL": "@cf/google/gemma-3-12b-it",
     "OPENAI_MODEL": "gpt-4.1-mini"
   },
   "observability": { "enabled": true }
@@ -179,18 +175,14 @@ export class Bot extends DurableObject {
     he_thong += `\n\nNgười đang nhắn tên: ${ten || "chưa rõ"}. Trả lời bằng tiếng Việt, ngắn gọn, dưới 1500 ký tự, chữ thường không dùng ký hiệu định dạng như ** hay #.`;
     const tin_nhan = [{ role: "system", content: he_thong }, ...lich_su, { role: "user", content: cau_hoi }];
 
-    if (this.env.OPENAI_API_KEY) {
-      const r = await fetch("https://api.openai.com/v1/chat/completions", {
-        method: "POST",
-        headers: { authorization: "Bearer " + this.env.OPENAI_API_KEY, "content-type": "application/json" },
-        body: JSON.stringify({ model: this.env.OPENAI_MODEL, messages: tin_nhan }),
-      });
-      const j = await r.json();
-      if (!r.ok) throw new Error("OpenAI " + r.status + " " + (j.error?.message || ""));
-      return j.choices[0].message.content.trim();
-    }
-    const r = await this.env.AI.run(this.env.AI_MODEL, { messages: tin_nhan, max_tokens: 900 });
-    const chu = (r.response ?? r.choices?.[0]?.message?.content ?? "").trim();
+    const r = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: { authorization: "Bearer " + this.env.OPENAI_API_KEY, "content-type": "application/json" },
+      body: JSON.stringify({ model: this.env.OPENAI_MODEL, messages: tin_nhan }),
+    });
+    const j = await r.json();
+    if (!r.ok) throw new Error("OpenAI " + r.status + " " + (j.error?.message || ""));
+    const chu = (j.choices?.[0]?.message?.content ?? "").trim();
     if (!chu) throw new Error("AI tra ve rong");
     return chu;
   }

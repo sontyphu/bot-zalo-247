@@ -20,12 +20,12 @@ Người dùng không biết lập trình. **Bạn tự chạy mọi lệnh, t�
 Làm lần lượt. Bước nào đã xong thì bỏ qua, không làm lại.
 
 ### Bước 1. Hỏi gộp một lần
-Hỏi 3 câu, đánh số:
-1. Bot xưng hô thế nào, giọng ra sao? (ví dụ xưng em, gọi anh, trả lời ngắn gọn)
-2. Anh chị có bộ não thứ hai (thư mục ghi chú, ví dụ kho Obsidian) muốn bot đọc không? Có thì cho đường dẫn thư mục; chưa có thì trả lời "chưa có".
-3. Đã tạo bot trên Zalo chưa? Có rồi thì dán Bot Token vào đây.
+Hỏi lịch sự, đúng 3 câu dưới đây, đánh số:
+1. Anh/chị muốn bot xưng hô và trò chuyện như thế nào ạ? Ví dụ: xưng em, gọi anh/chị, trả lời ngắn gọn.
+2. Anh/chị có bộ não thứ hai (thư mục ghi chú, ví dụ kho Obsidian) muốn bot đọc để trả lời không ạ? Nếu có, vui lòng gửi đường dẫn thư mục. Nếu chưa có, anh/chị chỉ cần trả lời "chưa có".
+3. Anh/chị vui lòng gửi Bot Token đã lấy ở Bài 1.
 
-Chưa tạo bot thì hướng dẫn: (1) mở Zalo trên điện thoại, ô tìm kiếm chọn thẻ Khám phá, gõ "Zalo Bot Manager", mở tài khoản có dấu tích xác thực; (2) bấm Quan tâm, rồi Nhắn tin, bấm Tạo Bot ở dưới cùng; (3) bấm Tạo tài khoản Zalo Bot, đặt tên bắt đầu bằng chữ Bot và dài từ 10 ký tự, tích đồng ý, bấm Tạo tài khoản Bot; (4) thoát ra danh sách Tin nhắn, mở tin "Khởi tạo Bot thành công", sao chép Bot Token dán vào đây.
+Chỉ khi người dùng nói chưa có Bot Token thì hướng dẫn: (1) mở Zalo trên điện thoại, ô tìm kiếm chọn thẻ Khám phá, gõ "Zalo Bot Manager", mở tài khoản có dấu tích xác thực; (2) bấm Quan tâm, rồi Nhắn tin, bấm Tạo Bot ở dưới cùng; (3) bấm Tạo tài khoản Zalo Bot, đặt tên bắt đầu bằng chữ Bot và dài từ 10 ký tự, tích đồng ý, bấm Tạo tài khoản Bot; (4) thoát ra danh sách Tin nhắn, mở tin "Khởi tạo Bot thành công", sao chép Bot Token dán vào đây.
 
 ### Bước 2. Kiểm máy và cài thứ còn thiếu
 1. Chạy `node -v`, cần bản 20 trở lên. Thiếu thì cài: Windows `winget install --id OpenJS.NodeJS.LTS -e --accept-source-agreements --accept-package-agreements`; Mac `brew install node` (không có brew thì tải bản LTS ở https://nodejs.org). Cửa sổ hỏi quyền quản trị thì nhờ người dùng bấm Yes. Cài xong mở lại terminal mới để nhận lệnh `node`.

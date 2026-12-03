@@ -11,7 +11,7 @@ Bot Zalo trả lời bằng AI. Bài 2 cài bot chạy trên máy, trả lời b
 | `index.html` | Lộ trình: bảng 5 bài, bảng so bot trên máy và trên Cloudflare |
 | `chuan-bi/` | Bài 1: tạo bot Zalo, lấy Bot Token |
 | `cai-dat/` | Bài 2: một câu lệnh cài bot chạy trên máy |
-| `len-mang/` | Bài 3: chuyển bot lên Cloudflare, OpenAI tuỳ chọn |
+| `len-mang/` | Bài 3: chuyển bot lên Cloudflare, trả lời bằng OpenAI |
 | `day-bot/` | Bài 4: dạy bot thông tin riêng, nhắn thử 3 câu |
 | `dung-hang-ngay/` | Bài 5: câu nói với trợ lý, dùng trong nhóm |
 | `BOT-ZALO.md` | Tệp cho AI dựng bot trên máy (cùng bản khoá KLUX, Agent Mastery) |
