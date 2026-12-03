@@ -96,7 +96,7 @@ Bot Zalo này đang chạy trên Cloudflare. `ho-so-bot.md` là giọng của bo
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Bot"] }],
   "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }],
   "vars": {
-    "OPENAI_MODEL": "gpt-4.1-mini"
+    "OPENAI_MODEL": "gpt-6-luna"
   },
   "observability": { "enabled": true }
 }
